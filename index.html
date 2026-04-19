@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎页面</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffd8e6;
+            font-family: "Microsoft YaHei", sans-serif;
+            text-align: center;
+            position: relative; /* 为太阳的绝对定位做准备 */
+            overflow: hidden; /* 防止太阳光晕过大撑出滚动条 */
+        }
+        
+        /* === 这是新增的太阳样式 === */
+        .sun {
+            position: absolute;
+            top: 40px;      /* 距离顶部的位置 */
+            right: 50px;    /* 距离右侧的位置 */
+            width: 80px;
+            height: 80px;
+            background-color: #FFDE00; /* 明亮的太阳黄 */
+            border-radius: 50%;        /* 变成圆形 */
+            box-shadow: 0 0 40px #FFDE00, 0 0 80px #FFA500; /* 制作发光的光晕效果 */
+            z-index: 0;
+        }
+
+        /* 为了确保主要内容不会被太阳遮挡，提升层级 */
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        img {
+            width: 250px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin: 10px 0;
+        }
+        p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .btn-yes {
+            display: inline-block;
+            padding: 12px 40px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #8cc63f;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn-yes:hover {
+            background-color: #7ab32e;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sun"></div>
+
+    <div class="content">
+        <img src="image.jpg" alt="欢迎图片">
+        
+        <h1 id="greeting">欢迎登陆</h1>
+        <p>是否进入校园？</p>
+        
+        <a href="https://vr.douhuiai.com/v/3obq19ecjy2263-1773298430.html" class="btn-yes">是</a>
+    </div>
+
+    <script>
+        function updateGreeting() {
+            const now = new Date();
+            const utcHours = now.getUTCHours();
+            
+            let bjHours = utcHours + 8;
+            if (bjHours >= 24) {
+                bjHours -= 24;
+            }
+
+            let greetingText = "";
+            if (bjHours >= 5 && bjHours < 12) {
+                greetingText = "早上好，han";
+            } else if (bjHours >= 12 && bjHours < 14) {
+                greetingText = "中午好，han";
+            } else if (bjHours >= 14 && bjHours < 18) {
+                greetingText = "下午好，han";
+            } else {
+                greetingText = "晚上好，han";
+            }
+
+            // 这里稍微修改一下，如果你想加上特定的名字比如你图里的 "han"，可以像下面这样写：
+            // greetingText = greetingText + ", han"; 
+            
+            document.getElementById("greeting").innerText = greetingText;
+        }
+
+        window.onload = updateGreeting;
+    </script>
+</body>
+</html>
